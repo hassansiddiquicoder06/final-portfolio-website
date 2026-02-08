@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===== SEO & META TAGS ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Hassan Siddiqui - Professional Full Stack Developer & Graphic Designer based in Karachi, Pakistan. Expert in web development, UI/UX design, and brand identity creation.">
+    <meta name="keywords" content="web developer, graphic designer, full stack developer, UI/UX designer, portfolio, Hassan Siddiqui, Pakistan, Karachi, web design, frontend developer">
+    <meta name="author" content="Hassan Siddiqui">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hassansiddiqui.com">
+    <meta property="og:title" content="Hassan Siddiqui | Full Stack Designer & Developer">
+    <meta property="og:description" content="Professional portfolio showcasing expertise in both design and development. Creating stunning digital experiences.">
+    <meta property="og:image" content="https://hassansiddiqui.com/images/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://hassansiddiqui.com">
+    <meta name="twitter:title" content="Hassan Siddiqui | Full Stack Designer & Developer">
+    <meta name="twitter:description" content="Professional portfolio showcasing expertise in both design and development.">
+    <meta name="twitter:image" content="https://hassansiddiqui.com/images/twitter-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://hassansiddiqui.com">
+    
+    <title>Hassan Siddiqui | Full Stack Designer & Developer</title>
+    
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== IMPROVED LOADING SCREEN (1-2 seconds) ===== */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-container {
+            text-align: center;
+            transform: translateY(0);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .loading-logo {
+            font-size: 3rem;
+            color: #06b9a2;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #06b9a2, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(6, 185, 162, 0.1);
+            border-top: 3px solid #06b9a2;
+            border-right: 3px solid #7c3aed;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 2rem;
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.4rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .loading-dot {
+            width: 6px;
+            height: 6px;
+            background: #06b9a2;
+            border-radius: 50%;
+            animation: dots 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+        .loading-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes dots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hide body during loading */
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* ===== BASE STYLES & VARIABLES ===== */
+        :root {
+            /* Light Theme Variables */
+            --primary: #06b9a2;
+            --primary-dark: #059682;
+            --secondary: #7c3aed;
+            --accent: #4f46e5;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-bg: #ffffff;
+            --success: #10b981;
+            --error: #ef4444;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+            
+            /* Dual Theme Colors */
+            --color-left: #4f46e5;
+            --color-right: #ec4899;
+            --gradient-primary: linear-gradient(135deg, var(--color-left), var(--color-right));
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --primary: #06b9a2;
+            --primary-dark: #059682;
+            --secondary: #8b5cf6;
+            --accent: #6366f1;
+            --dark: #f1f5f9;
+            --light: #0f172a;
+            --gray: #94a3b8;
+            --light-gray: #334155;
+            --card-bg: #1e293b;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            min-height: auto;
+            padding: 8rem 0;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== THEME TOGGLE - MOBILE FIXED ===== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== HEADER & NAVIGATION - MOBILE FIXED ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background-color: var(--card-bg);
+            filter: drop-shadow(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .desktop-nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1.6rem;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .desktop-nav ul li a:hover,
+        .desktop-nav ul li a.active {
+            color: var(--primary);
+        }
+
+        .desktop-nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .desktop-nav ul li a:hover::after,
+        .desktop-nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu - IMPROVED */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 2.4rem;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background-color: var(--card-bg);
+            padding: 80px 20px 30px;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav ul li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1.8rem;
+            display: block;
+            padding: 12px 15px;
+            transition: var(--transition);
+            border-radius: var(--border-radius);
+        }
+
+        .mobile-nav ul li a:hover,
+        .mobile-nav ul li a.active {
+            color: var(--primary);
+            background-color: rgba(6, 185, 162, 0.1);
+            transform: translateX(5px);
+        }
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        /* ===== HERO SECTION - MOBILE FIXED ===== */
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5rem;
+            background-color: var(--light);
+            padding-top: 12rem;
+            min-height: 100vh;
+        }
+
+        .home-content {
+            flex: 1;
+            width: 100%;
+        }
+
+        .home-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .home-img img {
+            width: 32vw;
+            max-width: 400px;
+            min-width: 250px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 5px solid var(--card-bg);
+        }
+
+        .home-img img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px var(--primary);
+        }
+
+        .home-content h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        .typing-text {
+            font-size: 2.8rem;
+            font-weight: 600;
+            min-width: 280px;
+            margin-bottom: 2rem;
+            color: var(--gray);
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .typing-text span {
+            position: relative;
+            color: var(--primary);
+        }
+
+        .typing-text span::before {
+            content: "Full Stack Developer";
+            color: var(--primary);
+            animation: words 20s infinite;
+        }
+
+        .typing-text span::after {
+            content: "";
+            background-color: var(--light);
+            position: absolute;
+            width: calc(100% + 8px);
+            height: 100%;
+            border-left: 3px solid var(--light);
+            right: -8;
+            animation: cursor 0.6s infinite;
+        }
+
+        @keyframes cursor {
+            to {
+                border-left: 3px solid var(--primary);
+            }
+        }
+
+        @keyframes words {
+            0%, 20% {
+                content: "Web Developer";
+            }
+            21%, 40% {
+                content: "Graphic Designer";
+            }
+            41%, 60% {
+                content: "UI/UX Designer";
+            }
+            61%, 80% {
+                content: "Video Editor";
+            }
+            81%, 100% {
+                content: "Digital Creator";
+            }
+        }
+
+        .home-content p {
+            font-size: 1.6rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* Social Icons - MOBILE FIXED */
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border: 0.2rem solid var(--primary);
+            font-size: 1.6rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .social-icons a:hover {
+            color: white;
+            transform: scale(1.1) translateY(-3px);
+            background-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background-color: var(--primary);
+            border-radius: 4rem;
+            font-size: 1.4rem;
+            color: white;
+            letter-spacing: 0.1rem;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: transparent;
+            color: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .btn-cv {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+        }
+
+        .btn-cv:hover {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Badge */
+        .hero-badge {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-left {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--color-left);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .badge-right {
+            background: rgba(236, 72, 153, 0.1);
+            color: var(--color-right);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        /* ===== SECTIONS COMMON STYLES ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.6rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background-color: rgba(6, 185, 162, 0.05);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            font-size: 1.6rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.3rem;
+            color: var(--gray);
+        }
+
+        /* ===== EXPERIENCE SECTION - FIXED ===== */
+        .experience {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(6, 185, 162, 0.05) 100%);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            border: 4px solid var(--light);
+            z-index: 2;
+            top: 0;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(6, 185, 162, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-content p {
+            font-size: 1.4rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .timeline-tag {
+            padding: 0.4rem 0.8rem;
+            background: var(--light-gray);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+
+        .skill-percent {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* ===== PORTFOLIO SECTION ===== */
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 4rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--light-gray);
+            color: var(--dark);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-item {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-img {
+            height: 180px;
+            background: linear-gradient(135deg, var(--color-left), var(--color-right));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-img:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-content {
+            padding: 1.8rem;
+        }
+
+        .portfolio-category {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background-color: rgba(6, 185, 162, 0.1);
+            color: var(--primary);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-content p {
+            color: var(--gray);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--light-gray);
+            border-radius: 20px;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            background: linear-gradient(135deg, rgba(6, 185, 162, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+        }
+
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--light-gray);
+            min-width: 100%;
+            transition: var(--transition);
+            position: relative;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-quote {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.5rem;
+            color: var(--gray);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-info p {
+            font-size: 1.3rem;
+            color: var(--gray);
+        }
+
+        .testimonial-rating {
+            margin-top: 0.5rem;
+        }
+
+        .rating-stars {
+            color: #fbbf24;
+            font-size: 1.3rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .slider-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .slider-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* ===== CALL TO ACTION ===== */
+        .cta {
+            text-align: center;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--color-left), var(--color-right));
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.6rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 1.2rem 3rem;
+            font-size: 1.6rem;
+        }
+
+        .cta .btn:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            text-align: center;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(6, 185, 162, 0.1), rgba(124, 58, 237, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 1.4rem;
+        }
+
+        /* ===== CONTACT SECTION - MOBILE FIXED ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--light-gray);
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info > p {
+            color: var(--gray);
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--color-left), var(--color-right));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item-content p {
+            color: var(--gray);
+            font-size: 1.3rem;
+            word-break: break-word;
+        }
+
+        /* Contact Form - MOBILE FIXED */
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4rem;
+            background-color: var(--card-bg);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 185, 162, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            max-height: 250px;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2306b9a2' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.5rem center;
+            background-size: 12px;
+            padding-right: 4rem;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            padding: 1.4rem;
+            font-size: 1.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--card-bg);
+            color: var(--dark);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .footer-links li a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 1.4rem;
+            transition: var(--transition);
+            padding: 0.5rem;
+        }
+
+        .footer-links li a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 2rem 0 0;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        /* Back to Top - MOBILE FIXED */
+        .back-to-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: var(--box-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Form Message */
+        .form-message {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1.5rem;
+            display: none;
+            text-align: center;
+            font-size: 1.4rem;
+            line-height: 1.6;
+        }
+
+        .form-message.success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid var(--error);
+            display: block;
+        }
+
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+        @media (max-width: 1024px) {
+            .home {
+                gap: 4rem;
+            }
+            
+            .home-content h1 {
+                font-size: 4rem;
+            }
+            
+            .typing-text {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 70px);
+                margin-left: 70px;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 55%;
+            }
+            
+            section {
+                padding: 6rem 0;
+            }
+            
+            .home {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 10rem;
+                gap: 4rem;
+            }
+            
+            .home-content {
+                order: 2;
+            }
+            
+            .home-img {
+                order: 1;
+            }
+            
+            .home-img img {
+                width: 70vw;
+                max-width: 280px;
+                min-width: 200px;
+            }
+            
+            .home-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .typing-text {
+                font-size: 2.2rem;
+                height: 35px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1.3rem;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+            
+            .section-title p {
+                font-size: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 2.5rem;
+                gap: 3rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-links {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .cta h2 {
+                font-size: 2.5rem;
+            }
+            
+            .cta p {
+                font-size: 1.5rem;
+                padding: 0 1.5rem;
+            }
+            
+            .cta .btn {
+                padding: 1rem 2.5rem;
+                font-size: 1.4rem;
+            }
+            
+            .timeline-content {
+                padding: 1.8rem;
+            }
+            
+            .testimonial-card {
+                padding: 2rem;
+            }
+            
+            .author-avatar {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+                bottom: 75px;
+            }
+            
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-content h1 {
+                font-size: 3rem;
+            }
+            
+            .typing-text {
+                font-size: 2rem;
+                min-width: 250px;
+                height: 30px;
+            }
+            
+            .home-content p {
+                font-size: 1.4rem;
+                padding: 0 1rem;
+            }
+            
+            .hero-badge {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                margin-bottom: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .skills-container,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skill-category,
+            .service-card {
+                padding: 2rem;
+            }
+            
+            .testimonial-card {
+                padding: 1.8rem;
+            }
+            
+            .author-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 50px;
+            }
+            
+            .portfolio-filter {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 1.2rem;
+            }
+            
+            .contact-container {
+                padding: 2rem;
+            }
+            
+            .contact-info h3 {
+                font-size: 2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .social-icons a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .desktop-nav {
+                display: block;
+            }
+        }
+
+        /* Prevent horizontal scroll on mobile */
+        @media (max-width: 767px) {
+            body {
+                overflow-x: hidden;
+                width: 100%;
+                position: relative;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            header {
+                padding: 1.5rem 15px;
+            }
+            
+            .mobile-nav {
+                width: 280px;
+            }
+        }
+
+        /* Fix for very small screens */
+        @media (max-width: 360px) {
+            .home-content h1 {
+                font-size: 2.6rem;
+            }
+            
+            .typing-text {
+                font-size: 1.8rem;
+                min-width: 220px;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .mobile-menu-btn {
+                font-size: 2rem;
+                width: 35px;
+                height: 35px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                padding: 0.9rem 1.8rem;
+                font-size: 1.2rem;
+            }
+            
+            .social-icons a {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Fix for form on very small screens */
+        @media (max-width: 320px) {
+            .contact-container {
+                padding: 1.5rem;
+            }
+            
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 1rem 1.2rem;
+                font-size: 1.3rem;
+            }
+            
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            
+            .contact-item-content h4 {
+                font-size: 1.4rem;
+            }
+            
+            .contact-item-content p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="loading">
+    <!-- ===== IMPROVED LOADING SCREEN ===== -->
+    <div id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">Hassan<span>Siddiqui</span></div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading Portfolio...</div>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header>
+        <a href="#home" class="logo">Hassan<span>Siddiqui</span></a>
+        
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="menu-overlay" id="menuOverlay"></div>
+    </header>
+
+    <!-- Hero Section with CV Download -->
+    <section id="home" class="home">
+        <div class="container" style="display: flex; align-items: center; gap: 5rem; flex-wrap: wrap;">
+            <div class="home-content">
+                <div class="hero-badge">
+                    <span class="badge badge-left">Web Developer</span>
+                    <span class="badge badge-right">Graphic Designer</span>
+                </div>
+                <h1>Hi, I'm <span class="highlight">Hassan Siddiqui</span></h1>
+                <h3 class="typing-text">I'm a <span></span></h3>
+                <p>Experienced professional with dual expertise in graphic design and web development. Skilled at bridging aesthetics with functionality to create seamless digital experiences that combine visual appeal with technical excellence.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/hassan-siddiqui-182093362/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/hassansiddiquicoder06" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/graphix_glow_99?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.behance.net/hassansiddiqui42" aria-label="Behance"><i class="fab fa-behance"></i></a>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    <a href="HASSAN SIDDIQUI CV.pdf" download class="btn btn-cv">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+            
+            <div class="home-img">
+                <img src="babar.jpg" alt="Hassan Siddiqui - Full Stack Developer & Graphic Designer" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About <span class="highlight">Me</span></h2>
+                <p>Get to know more about my journey and expertise</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>The Dual Creative & Technical Approach</h3>
+             <p>With over 6 years of dedicated experience in graphic design and an additional year in web development, I bring a comprehensive perspective to every project. My extensive design background has refined my expertise in aesthetics, typography, and visual communication.</p>
+<p>My transition into web development has empowered me to merge sophisticated design principles with technical functionality. This unique combination enables me to create digital solutions that are both visually compelling and structurally robust.</p>
+<p>I believe in a harmonious integration of design and development, where strategic visual thinking informs technical execution. My approach ensures that aesthetic excellence and functional reliability work together to deliver exceptional user experiences.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Client Satisfaction</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Support Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="About Hassan Siddiqui - Professional Designer & Developer" loading="lazy" style="width: 100%; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section - FIXED ALIGNMENT -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Work <span class="highlight">Experience</span></h2>
+                <p>My professional journey and career milestones</p>
+            </div>
+            
+            <div class="timeline">
+                <!-- Experience 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025 - Present</span>
+                        <h3>Web Developer & Graphic Designer</h3>
+                        <h4>Siddiqui and Sons | Karachi, Pakistan</h4>
+                        <p>At Siddiqui & Sons, I bridge creativity and technology, working as both a graphic designer and web developer to deliver comprehensive digital solutions.</p>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">HTML/CSS/Java Script</span>
+                            <span class="timeline-tag">PHP</span>
+                            <span class="timeline-tag">UI/UX</span>
+                            <span class="timeline-tag">Photoshop/Illustrator</span>
+                            <span class="timeline-tag">Canva</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 - 2024</span>
+                        <h3>Graphic Designer</h3>
+                        <h4>Ahmed & Sons  | Karachi, Pakistan</h4>
+                        <p>As the lead graphic designer at Ahmed & Sons, I craft compelling visual identities and marketing materials that elevate brand presence and drive business growth.</p>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">Photoshop</span>
+                            <span class="timeline-tag">Illustrator</span>
+                            <span class="timeline-tag">Canva</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2021 - 2023</span>
+                        <h3>Graphic Designer</h3>
+                        <h4>Kazmi Medicos & Mart| Karachi, Pakistan</h4>
+                        <p>As the graphic designer at Kazmi Medicos and Mart, I create professional healthcare visuals—from medical brochures to store signage—that communicate essential health information with clarity and trustworthiness.</p>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">Adobe Creative Suite</span>
+                            <span class="timeline-tag">Brand Identity</span>
+                            <span class="timeline-tag">Social Media Graphics</span>
+                            <span class="timeline-tag">Print Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2019 - 2020</span>
+                        <h3>Freelance Designer </h3>
+                        <h4>Self-Employed | Remote</h4>
+                        <p>Started freelance career working with small businesses and startups.designed marketing materials, and helped clients establish their digital presence.</p>
+                        <div class="timeline-tags">
+                            <span class="timeline-tag">Graphic Design</span>
+                            <span class="timeline-tag">Client Management</span>
+                            <span class="timeline-tag">Freelancing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section - CARDS WILL NOW DISPLAY -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical <span class="highlight">Skills</span></h2>
+                <p>A balanced mix of creative and technical abilities</p>
+            </div>
+            
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Development Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML5 & CSS3</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">PHP & MySQL</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">C & C++</span>
+                            <span class="skill-percent">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="65"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3><i class="fas fa-palette"></i> Design Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Adobe Photoshop</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Adobe Illustrator</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Canva</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section - CARDS WILL NOW DISPLAY -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>My <span class="highlight">Portfolio</span></h2>
+                <p>A showcase of my design and development work</p>
+            </div>
+            
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="design">Graphic Design</button>
+                <button class="filter-btn" data-filter="full-stack">Full Stack</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="portfolio-item" data-category="Graphic Design<">
+                    <div class="portfolio-img">
+                         <img src="PACK OF 5.jpg" alt="Hassan Siddiqui">
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Graphic Design</span>
+                        <h3>Headphone Discount Social Media Post</h3>
+                        <p>Social media post for a headphone brand for their pack of 5 headphone set</p>
+                        <div class="project-tags">
+                            <span class="tag">Photoshop</span>
+                            <span class="tag">Illustrator</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small"><i class="fas fa-eye"></i> Design Deatils</a>
+                            <a href="#home" class="btn btn-small btn-outline"><i class="fas fa-download"></i> Portfolio</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="portfolio-item" data-category="web">
+                    <div class="portfolio-img">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Web Development</span>
+                        <h3>E-Commerce Platform</h3>
+                        <p>Full-stack online store with cart functionality and payment integration.</p>
+                        <div class="project-tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small"><i class="fas fa-eye"></i> View Project</a>
+                            <a href="#" class="btn btn-small btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="portfolio-item" data-category="design">
+                    <div class="portfolio-img">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Graphic Design</span>
+                        <h3>Brand Identity Project</h3>
+                        <p>Complete visual identity for tech startup including logo, colors, and guidelines.</p>
+                        <div class="project-tags">
+                            <span class="tag">Illustrator</span>
+                            <span class="tag">Photoshop</span>
+                            <span class="tag">Branding</span>
+                            <span class="tag">Typography</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-small"><i class="fas fa-eye"></i> View Designs</a>
+                            <a href="#" class="btn btn-small btn-outline"><i class="fas fa-download"></i> Case Study</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section - CARDS WILL NOW DISPLAY -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client <span class="highlight">Testimonials</span></h2>
+                <p>What my clients say about working with me</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonials-container" id="testimonialsContainer">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">"As the owner of Kazmi Medicos and Mart, I've worked with Hassan for years, and his graphic design contributions have been instrumental to our brand's success. His designs maintain the trust and authority needed in healthcare while being visually engaging. He has an incredible talent for making medical information accessible through thoughtful design—our patient education materials have received particularly positive feedback. His 6+ years of experience in design shine through in every project, bringing both creativity and strategic thinking to healthcare marketing."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <img src=" alt="Client">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Muhammad Abdullah</h4>
+                                    <p>CEO, Kazmi Medicos & Mart</p>
+                                    <div class="testimonial-rating">
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">"Working with Hassan was a game-changer for our business. With 6 years of refined design expertise, he created visuals that elevated our brand and resonated with our customers. His designs are not just beautiful—they're strategic, purposeful, and effective. A designer who truly understands how to blend aesthetics with business objectives."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <img src="" alt="Client">
+                                </div>
+                                <div class="author-info">
+                                    <h4>Rayyan siddiqui</h4>
+                                    <p>CEO,RS trader</p>
+                                    <div class="testimonial-rating">
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="slider-dots" id="sliderDots">
+                        <span class="slider-dot active" data-index="0"></span>
+                        <span class="slider-dot" data-index="1"></span>
+                    </div>
+                    
+                    <button class="slider-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Bring Your Ideas to Life?</h2>
+            <p>Let's collaborate and create something amazing together. Whether you need a website, design work, or consultation, I'm here to help.</p>
+            <a href="#contact" class="btn">Start Your Project</a>
+        </div>
+    </section>
+
+    <!-- Services Section - CARDS WILL NOW DISPLAY -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>My <span class="highlight">Services</span></h2>
+                <p>Comprehensive solutions for your digital needs</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom website development with responsive design and modern technologies.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Creative design solutions for branding, marketing, and digital media.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <p>User-centered design approach creating intuitive and engaging interfaces.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Website Maintenance</h3>
+                    <p>Ongoing support, updates, and optimization for your digital presence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In <span class="highlight">Touch</span></h2>
+                <p>Let's discuss your project and bring your ideas to life</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Available for freelance projects and full-time opportunities. I typically respond within 24 hours.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <p>hassansiddiquiandsonsonline@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Phone</h4>
+                                <p>+92 334-4447613</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-item-content">
+                                <h4>Location</h4>
+                                <p>Karachi, Pakistan (Available for remote work worldwide)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" name="service">
+                                <option value="">Select Service</option>
+                                <option value="web">Web Development</option>
+                                <option value="design">Graphic Design</option>
+                                <option value="both">Both Design & Development</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-block">Send Message</button>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Hassan<span>Siddiqui</span></div>
+                <p>Design with Vision. Develop with Precision.</p>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Hassan Siddiqui. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== IMPROVED LOADING SCREEN (1-2 seconds) =====
+        const loadingScreen = document.getElementById('loading-screen');
+        
+        // Hide loading screen after 1.5 seconds (improved from 3-4 seconds)
+        setTimeout(() => {
+            loadingScreen.style.opacity = '0';
+            document.body.classList.remove('loading');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                // Start animations after loading
+                window.dispatchEvent(new Event('load'));
+            }, 300);
+        }, 1500);
+
+        // ===== TESTIMONIALS SLIDER =====
+        const testimonialsContainer = document.getElementById('testimonialsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        
+        let currentSlide = 0;
+        const totalSlides = 2;
+        
+        function updateSlider() {
+            testimonialsContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            sliderDots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        });
+        
+        // Click on dots
+        sliderDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.getAttribute('data-index'));
+                updateSlider();
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }, 5000);
+        
+        // ===== THEME MANAGEMENT =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.className = 'fas fa-sun';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.className = 'fas fa-moon';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const navLinks = document.querySelectorAll('.mobile-nav a, .desktop-nav a');
+        
+        function toggleMobileMenu() {
+            mobileNav.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+            
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileNav.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        menuOverlay.addEventListener('click', toggleMobileMenu);
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggleMobileMenu();
+                setActiveLink(link);
+            });
+        });
+        
+        // Set active link
+        function setActiveLink(clickedLink) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            clickedLink.classList.add('active');
+        }
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+                setActiveLink(this);
+            });
+        });
+        
+        // ===== PORTFOLIO FILTERING =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // ===== ANIMATE SKILL BARS =====
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        function animateSkillBars() {
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                const isVisible = bar.getBoundingClientRect().top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    bar.style.width = width + '%';
+                }
+            });
+        }
+        
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            animateSkillBars();
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            try {
+                setTimeout(() => {
+                    showFormMessage('Message sent successfully! I will get back to you soon.', 'success');
+                    contactForm.reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+                
+            } catch (error) {
+                showFormMessage('Failed to send message. Please try again later.', 'error');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${type}`;
+            formMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // ===== SET CURRENT YEAR =====
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // ===== INITIAL ANIMATIONS =====
+        window.addEventListener('load', () => {
+            animateSkillBars();
+            
+            // Add animation classes
+            document.querySelectorAll('section').forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+        
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+        
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 992 && mobileNav.classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+
+        // Prevent form zoom on mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            if ('ontouchstart' in window) {
+                document.querySelectorAll('input, textarea, select').forEach(el => {
+                    el.addEventListener('focus', function() {
+                        this.style.fontSize = '16px';
+                    });
+                    el.addEventListener('blur', function() {
+                        this.style.fontSize = '';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
